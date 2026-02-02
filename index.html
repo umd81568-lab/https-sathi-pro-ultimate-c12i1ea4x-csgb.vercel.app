@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>লগইন ফর্ম সিস্টেম</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: #1e3c72;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+        }
+
+        .header-title {
+            flex: 1;
+        }
+
+        .header-title h1 {
+            color: #1e3c72;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header-title p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .nav-menu {
+            background: #2a5298;
+            padding: 0;
+            display: flex;
+            gap: 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            padding: 15px 25px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .main-content {
+            background: #f5f5f5;
+            padding: 40px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .form-container {
+            background: white;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-banner {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            color: white;
+        }
+
+        .form-banner h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .form-banner p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #fafafa;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #999;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(42, 82, 152, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .form-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .form-links a {
+            color: #2a5298;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .form-links a:hover {
+            color: #1e3c72;
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .data-display {
+            display: none;
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 2px solid #4caf50;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .data-display h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        .data-item {
+            background: white;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .data-item strong {
+            color: #1e3c72;
+            min-width: 150px;
+        }
+
+        .data-item span {
+            flex: 1;
+            text-align: right;
+            word-break: break-word;
+        }
+
+        .btn-edit {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-edit:hover {
+            background: #f57c00;
+        }
+
+        .required {
+            color: #f44336;
+        }
+
+        .customize-btn {
+            background: #9c27b0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .customize-btn:hover {
+            background: #7b1fa2;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+
+            .form-links {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .data-item {
+                flex-direction: column;
+                text-align: left;
+            }
+
+            .data-item span {
+                text-align: left;
+                margin-top: 5px;
+            }
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #4caf50;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🔐</div>
+            <div class="header-title">
+                <h1 id="pageTitle">সিকিউর লগইন সিস্টেম</h1>
+                <p id="pageSubtitle"><span class="status-indicator"></span> অনলাইন | আপনার তথ্য নিরাপদে লিখুন</p>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="nav-menu">
+            <button class="nav-item" onclick="showAlert('🏠 হোম পেজে স্বাগতম!')">🏠 হোম</button>
+            <button class="nav-item" onclick="showAlert('📝 নতুন আবেদন করতে ফর্ম পূরণ করুন')">📝 আবেদন</button>
+            <button class="nav-item" onclick="showAlert('👤 আপনার সব তথ্য এখানে দেখতে পাবেন')">👤 আমার অ্যাকাউন্ট</button>
+            <button class="nav-item" onclick="showAlert('📧 যোগাযোগ: support@example.com\n📱 হটলাইন: 16XXX')">📧 যোগাযোগ</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="form-container">
+                <!-- Form Banner -->
+                <div class="form-banner">
+                    <h2 id="formTitle">লগইন করুন</h2>
+                    <p id="formSubtitle">আপনার তথ্য দিয়ে নিরাপদে লগইন করুন</p>
+                    <button class="customize-btn" onclick="customizeForm()">⚙️ কাস্টমাইজ করুন</button>
+                </div>
+
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    ✅ সফলভাবে সাবমিট হয়েছে!
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="fullName">পূর্ণ নাম <span class="required">*</span></label>
+                        <input type="text" id="fullName" name="fullName" placeholder="আপনার পূর্ণ নাম লিখুন" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobileNo">মোবাইল নম্বর <span class="required">*</span></label>
+                        <input type="tel" id="mobileNo" name="mobileNo" placeholder="01XXXXXXXXX" required pattern="[0-9]{11}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">ইমেইল ঠিকানা</label>
+                        <input type="email" id="email" name="email" placeholder="example@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nidNo">জাতীয় পরিচয়পত্র নম্বর</label>
+                        <input type="text" id="nidNo" name="nidNo" placeholder="XXXXXXXXXX বা XXXXXXXXXXXXXXXXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birthDate">জন্ম তারিখ</label>
+                        <input type="date" id="birthDate" name="birthDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">লিঙ্গ</label>
+                        <select id="gender" name="gender">
+                            <option value="">নির্বাচন করুন</option>
+                            <option value="পুরুষ">পুরুষ</option>
+                            <option value="মহিলা">মহিলা</option>
+                            <option value="অন্যান্য">অন্যান্য</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">ঠিকানা</label>
+                        <textarea id="address" name="address" rows="3" placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">পাসওয়ার্ড <span class="required">*</span></label>
+                        <input type="password" id="password" name="password" placeholder="পাসওয়ার্ড লিখুন (কমপক্ষে ৬ অক্ষর)" required minlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="refNo">রেফারেন্স নম্বর (যদি থাকে)</label>
+                        <input type="text" id="refNo" name="refNo" placeholder="যেমন: 2601255285">
+                    </div>
+
+                    <button type="submit" class="btn-submit">🔓 সাবমিট করুন</button>
+
+                    <div class="form-links">
+                        <a href="#" onclick="showRegistration(); return false;">🆕 নতুন রেজিস্ট্রেশন</a>
+                        <a href="#" onclick="showAlert('📧 পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হবে'); return false;">🔑 পাসওয়ার্ড ভুলে গেছেন?</a>
+                    </div>
+                </form>
+
+                <!-- Data Display -->
+                <div class="data-display" id="dataDisplay">
+                    <h3>📋 আপনার দেওয়া তথ্য:</h3>
+                    <div id="dataContent"></div>
+                    <button class="btn-edit" onclick="editForm()">✏️ তথ্য পরিবর্তন করুন</button>
+                    <button class="btn-edit" style="background: #2196f3; margin-left: 10px;" onclick="downloadData()">💾 ডাউনলোড করুন</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2024-2026 সর্বস্বত্ব সংরক্ষিত | 
+                <a href="#" onclick="showAlert('গোপনীয়তা নীতি:\n\n• আপনার তথ্য সম্পূর্ণ নিরাপদ\n• কোন তথ্য শেয়ার করা হয় না\n• এনক্রিপ্টেড সংরক্ষণ'); return false;">গোপনীয়তা নীতি</a> | 
+                <a href="#" onclick="showAlert('শর্তাবলী:\n\n• সঠিক তথ্য প্রদান করুন\n• পাসওয়ার্ড কাউকে শেয়ার করবেন না\n• নিয়মিত পাসওয়ার্ড পরিবর্তন করুন'); return false;">শর্তাবলী</a> | 
+                <a href="#" onclick="showAlert('🆘 সহায়তা:\n\n📧 ইমেইল: support@example.com\n📱 হটলাইন: 16XXX\n⏰ সময়: সকাল ৯টা - রাত ৯টা'); return false;">সহায়তা</a>
+            </p>
+            <p style="margin-top: 10px; font-size: 12px;">Developed with ❤️ for Bangladesh | Version 1.0</p>
+        </div>
+    </div>
+
+    <script>
+        // Utility function for alerts
+        function showAlert(message) {
+            alert(message);
+        }
+
+        // Form Customization
+        function customizeForm() {
+            const pageTitle = prompt('পেজের শিরোনাম লিখুন:', document.getElementById('pageTitle').textContent);
+            if (pageTitle && pageTitle.trim()) {
+                document.getElementById('pageTitle').textContent = pageTitle.trim();
+            }
+
+            const pageSubtitle = prompt('পেজের সাবটাইটেল লিখুন:', document.getElementById('pageSubtitle').textContent.replace('🟢 অনলাইন | ', ''));
+            if (pageSubtitle && pageSubtitle.trim()) {
+                document.getElementById('pageSubtitle').innerHTML = '<span class="status-indicator"></span> অনলাইন | ' + pageSubtitle.trim();
+            }
+
+            const formTitle = prompt('ফর্মের শিরোনাম লিখুন:', document.getElementById('formTitle').textContent);
+            if (formTitle && formTitle.trim()) {
+                document.getElementById('formTitle').textContent = formTitle.trim();
+            }
+
+            const formSubtitle = prompt('ফর্মের সাবটাইটেল লিখুন:', document.getElementById('formSubtitle').textContent);
+            if (formSubtitle && formSubtitle.trim()) {
+                document.getElementById('formSubtitle').textContent = formSubtitle.trim();
+            }
+
+            showAlert('✅ কাস্টমাইজেশন সম্পন্ন হয়েছে!');
+        }
+
+        // Form Submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const data = {};
+            
+            formData.forEach((value, key) => {
+                if (value && value.trim()) {
+                    data[key] = value.trim();
+                }
+            });
+
+            // Validate
+            if (!data.fullName || !data.mobileNo || !data.password) {
+                showAlert('❌ দয়া করে সব প্রয়োজনীয় ফিল্ড পূরণ করুন!');
+                return;
+            }
+
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.style.display = 'block';
+            
+            // Hide form
+            document.getElementById('loginForm').style.display = 'none';
+
+            // Display data
+            displayData(data);
+
+            // Hide success message after 3 seconds
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+
+            // Scroll to data display
+            setTimeout(() => {
+                document.getElementById('dataDisplay').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        });
+
+        function displayData(data) {
+            const fieldLabels = {
+                fullName: '👤 পূর্ণ নাম',
+                mobileNo: '📱 মোবাইল নম্বর',
+                email: '📧 ইমেইল',
+                nidNo: '🆔 জাতীয় পরিচয়পত্র',
+                birthDate: '🎂 জন্ম তারিখ',
+                gender: '⚧ লিঙ্গ',
+                address: '🏠 ঠিকানা',
+                password: '🔒 পাসওয়ার্ড',
+                refNo: '🔢 রেফারেন্স নম্বর'
+            };
+
+            let html = '';
+            for (const [key, value] of Object.entries(data)) {
+                const displayValue = key === 'password' ? '•'.repeat(value.length) : value;
+                html += `
+                    <div class="data-item">
+                        <strong>${fieldLabels[key] || key}:</strong>
+                        <span>${displayValue}</span>
+                    </div>
+                `;
+            }
+
+            document.getElementById('dataContent').innerHTML = html;
+            document.getElementById('dataDisplay').style.display = 'block';
+        }
+
+        function editForm() {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('dataDisplay').style.display = 'none';
+            document.getElementById('loginForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showRegistration() {
+            showAlert('🆕 নতুন রেজিস্ট্রেশন:\n\nঅনুগ্রহ করে ফর্মটি পূরণ করুন এবং সাবমিট করুন।\nআপনার তথ্য সংরক্ষিত হবে।');
+        }
+
+        function downloadData() {
+            const dataContent = document.getElementById('dataContent').innerText;
+            const blob = new Blob([dataContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'my-login-data.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showAlert('✅ আপনার তথ্য ডাউনলোড হয়েছে!');
+        }
+
+        // Prevent form resubmission on page reload
+        if (window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.href);
+        }
+    </script>
+</body>
+</html>
